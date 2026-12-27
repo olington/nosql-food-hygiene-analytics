@@ -1,148 +1,252 @@
-# nosql-challenge
-Module 12 challenge
-Instructions
-The UK Food Standards Agency evaluates various establishments across the United Kingdom, and gives them a food hygiene rating. You've been contracted by the editors of a food magazine, Eat Safe, Love, to evaluate some of the ratings data in order to help their journalists and food critics decide where to focus future articles.
-Part 1: Database and Jupyter Notebook Set Up
-Use NoSQL_setup_starter.ipynb for this section of the challenge.
-1.	Import the data provided in the establishments.json file from your Terminal. Name the database uk_food and the collection establishments. Copy the text you used to import your data from your Terminal to a markdown cell in your notebook.
-2.	Within your notebook, import the libraries you need: PyMongo and Pretty Print (pprint).
-3.	Create an instance of the Mongo Client.
-4.	Confirm that you created the database and loaded the data properly:
-o	List the databases you have in MongoDB. Confirm that uk_food is listed.
-o	List the collection(s) in the database to ensure that establishments is there.
-o	Find and display one document in the establishments collection using find_one and display with pprint.
-5.	Assign the establishments collection to a variable to prepare the collection for use.
-Part 2: Update the Database
-Use NoSQL_setup_starter.ipynb for this section of the challenge.
-The magazine editors have some requested modifications for the database before you can perform any queries or analysis for them. Make the following changes to the establishments collection:
-1.	An exciting new halal restaurant just opened in Greenwich, but hasn't been rated yet. The magazine has asked you to include it in your analysis. Add the following information to the database:
-2.	{
-3.	    "BusinessName":"Penang Flavours",
-4.	    "BusinessType":"Restaurant/Cafe/Canteen",
-5.	    "BusinessTypeID":"",
-6.	    "AddressLine1":"Penang Flavours",
-7.	    "AddressLine2":"146A Plumstead Rd",
-8.	    "AddressLine3":"London",
-9.	    "AddressLine4":"",
-10.	    "PostCode":"SE18 7DY",
-11.	    "Phone":"",
-12.	    "LocalAuthorityCode":"511",
-13.	    "LocalAuthorityName":"Greenwich",
-14.	    "LocalAuthorityWebSite":"http://www.royalgreenwich.gov.uk",
-15.	    "LocalAuthorityEmailAddress":"health@royalgreenwich.gov.uk",
-16.	    "scores":{
-17.	        "Hygiene":"",
-18.	        "Structural":"",
-19.	        "ConfidenceInManagement":""
-20.	    },
-21.	    "SchemeType":"FHRS",
-22.	    "geocode":{
-23.	        "longitude":"0.08384000",
-24.	        "latitude":"51.49014200"
-25.	    },
-26.	    "RightToReply":"",
-27.	    "Distance":4623.9723280747176,
-28.	    "NewRatingPending":True
-29.	}
-30.	Find the BusinessTypeID for "Restaurant/Cafe/Canteen" and return only the BusinessTypeID and BusinessType fields.
-31.	Update the new restaurant with the BusinessTypeID you found.
-32.	The magazine is not interested in any establishments in Dover, so check how many documents contain the Dover Local Authority. Then, remove any establishments within the Dover Local Authority from the database, and check the number of documents to ensure they were deleted.
-33.	Some of the number values are stored as strings, when they should be stored as numbers.
-1.	Use update_many to convert latitude and longitude to decimal numbers.
-2.	Use update_many to convert RatingValue to integer numbers.
-Part 3: Exploratory Analysis
-Eat Safe, Love has specific questions they want you to answer, which will help them find the locations they wish to visit and avoid.
-Use NoSQL_analysis_starter.ipynb for this section of the challenge.
-Some notes to be aware of while you are exploring the dataset:
-•	RatingValue refers to the overall rating decided by the Food Authority and ranges from 1-5. The higher the value, the better the rating.
-NOTE
-This field also includes non-numeric values such as 'Pass', where 'Pass' means that the establishment passed their inspection but isn't given a number rating. We will coerce non-numeric values to nulls during the database setup before converting ratings to integers.
-NOTE
-This field also includes non-numeric values such as 'Pass', where 'Pass' means that the establishment passed their inspection but isn't given a number rating. We will coerce non-numeric values to nulls during the database setup before converting ratings to integers.
-•  The scores for Hygiene, Structural, and ConfidenceInManagement work in reverse. This means, the higher the value, the worse the establishment is in these areas.
-Use the following questions to explore the database, and find the answers, so you can provide them to the magazine editors.
-Unless otherwise stated, for each question:
-•	Use count_documents to display the number of documents contained in the result.
-•	Display the first document in the results using pprint.
-•	Convert the result to a Pandas DataFrame, print the number of rows in the DataFrame, and display the first 10 rows.
-1.	Which establishments have a hygiene score equal to 20?
-2.	Which establishments in London have a RatingValue greater than or equal to 4?
-Hint: The London Local Authority has a longer name than "London" so you will need to use $regex as part of your search.
-3.	What are the top 5 establishments with a RatingValue of '5', sorted by lowest hygiene score, nearest to the new restaurant added, "Penang Flavours"?
-Hint: You will need to compare the geocode to find the nearest locations. Search within 0.01 degree on either side of the latitude and longitude.
-4.	How many establishments in each Local Authority area have a hygiene score of 0? Sort the results from highest to lowest, and print out the top ten local authority areas.
-Hint: You will need to use the aggregation method to answer this.
-The first 5 rows of your resulting DataFrame should look something like this:
-	_id	count
-0	Thanet	1130
-1	Greenwich	882
-2	Maidstone	713
-3	Newham	711
-4	Swale	686
-Requirements
-Part 1: Database and Jupyter Notebook Set Up (15 points)
-To receive all points, your Jupyter notebook setup file must have all of the following:
-•	Include the mongoimport command text you used to import establishments.json in a markdown cell at the beginning of your Jupyter notebook file (3 points)
-•	The mongoimport command text correctly drops any existing establishments collection before importing establishments.json into MongoDB (2 points)
-•	The database is named uk_food and the collection is named establishments (2 points)
-•	Correctly imports PyMongo and Pretty Print (2 points)
-•	An instance of the Mongo Client is created (1 point)
-•	Lists the databases you have in Mongo, which includes uk_food (1 point)
-•	Lists the collection(s) in the uk_food database, which includes establishments in the output (1 point)
-•	Uses find_one() and pprint to display one document in the establishments collection (2 points)
-•	The establishments collection is assigned to a variable (1 point)
-Part 2: Update the Database (20 points)
-To receive all points, your Jupyter notebook setup file must have all of the following:
-•	The supplied data for the "Penang Flavours" restaurant is correctly inserted into the establishments collection (3 points)
-•	A query is performed to find the BusinessTypeID for "Restaurant/Cafe/Canteen" and returns only the BusinessTypeID and BusinessType fields (3 points)
-•	The "Penang Flavours" document is updated with the correct value for BusinessTypeID (3 points)
-•	A query is correctly performed to delete all the documents in the collection where "Dover Local Authority" is the value for LocalAuthorityName (3 points)
-•	A count_documents() check is performed before and after the removal of the Dover documents to ensure the documents were removed (4 points)
-•	An update_many() query is performed to convert the latitude and longitude fields from strings to decimal numbers and `RatingValue` to integers (4 points)
-Part 3: Exploratory Analysis (55 points)
-To receive all points, your Jupyter notebook analysis file must have all of the following:
-Question 1: Which establishments have a hygiene score equal to 20? (8 points)
-•	A query is correctly performed to find the establishments with a hygiene score of 20 (2 points)
-•	count_documents() is used to list the correct number of documents (answer: 41) (2 points)
-•	The first result is printed using pprint (2 points)
-•	The results are converted to a Pandas DataFrame and displays the first 10 rows (2 points)
-Question 2: Which establishments in London have a RatingValue greater than or equal to 4? (12 points)
-•	A query is correctly performed to find the establishments in London with a RatingValue greater than or equal to 4 (4 points)
-•	The query uses the $regex operator to locate the London establishments (2 points)
-•	count_documents() is used to list the correct number of documents (answer: 34) (2 points)
-•	The first result is printed using pprint (2 points)
-•	The results are converted to a Pandas DataFrame and displays the first 10 rows (2 points)
-Question 3: What are the top 5 establishments with a RatingValue of '5', sorted by lowest hygiene score, nearest to the new restaurant added, "Penang Flavours"? (15 points)
-•	A query is correctly performed to find the establishments within 0.01 degree of the "Penang Flavours" restaurant (4 points)
-•	The query also limits the results to establishments with a RatingValue of 5 (2 points)
-•	The query uses the sort() method in PyMongo to sort in ascending order on the hygiene score (2 points)
-•	The query uses the limit() method in PyMongo to limit the results to 5 (2 points)
-•	All five results are printed using pprint (3 points)
-•	The results are converted to a Pandas DataFrame and displayed (2 points)
-Question 4: How many establishments in each Local Authority area have a hygiene score of 0? Sort the results from highest to lowest, and print out the top ten local authority areas. (20 points)
-•	An aggregation pipeline is built to include a match query, group, and sort (3 points)
-•	The match query matches documents with a hygiene score of 0 (2 points)
-•	The group step of the pipeline is grouped on LocalAuthorityName and counts the number of documents (4 points)
-•	The sort step of the pipeline sorts the count of the documents in descending order (2 points)
-•	The aggregation pipeline is correctly sent to the aggregate() method (2 points)
-•	The results from the aggregation query is cast as a list and then saved to a variable (2 points)
-•	The first ten results are printed using pprint (3 points)
-•	The results are converted to a Pandas DataFrame and displays the first 10 rows (2 points)
-Deployment and Submission (6 points)
-To receive all points, you must:
-•	Submit a link to a GitHub repository that’s cloned to your local machine and contains your files (2 points)
-•	Use the command line to add your files to the repository (2 points)
-•	Include appropriate commit messages in your files (2 points)
-Comments (4 points)
-To receive all points, your code must:
-•	Be well commented with concise, relevant notes that other developers can understand (4 points)
-Submission
-As a reminder, the deliverables for this Challenge are as follows:
-•	Deliverable 1: A Jupyter notebook containing code that imports the data and sets up and updates the uk_food database.
-•	Deliverable 2: A Jupyter notebook containing code that performs the exploratory analysis queries in the database.
+# UK Food Hygiene and Safety Data Analysis Using MongoDB
 
-References
-UK Food Standards AgencyLinks to an external site. (2022). UK food hygiene rating data API. https://ratings.food.gov.uk/open-data/en-GBLinks to an external site.. Contains public sector information licensed under the Open Government Licence v3.0Links to an external site.
-Accessed Sept 9, 2022 and Sept 12, 2022 with the establishment settings as follows: longitude=51.5072, latitude=-0.1276, maxdistancelimit=4567, pagesize=10000, sortoptionkey=distance, pagenumber=(1,2,3,4,5,6,7,8).
-Assistance from the following- • Tutorial with Michael Wenz • Ask BCS sessions • ChatGPT References:
-In-class activities used for this assignment: https://git.bootcampcontent.com/University-of-Adelaide/UADEL-VIRT-DATA-PT-06-2023-U-LOLC/-/tree/main/01-Lesson-Plans/12-NoSQL-Databases
+## Project Overview
+
+This project investigates food hygiene ratings across food establishments using publicly available data from the UK Food Standards Agency (FSA).
+
+Python, MongoDB, PyMongo and Pandas were used to manage, clean, transform and analyse semi-structured food hygiene records.
+
+The project demonstrates an end-to-end NoSQL data analytics workflow, covering database development, data quality management, exploratory data analysis, location-based filtering and aggregation.
+
+The analysis is designed around the business needs of Eat Safe, Love, a food magazine seeking to identify establishments and geographical areas of interest for future publications.
+
+## Business Problem
+
+Food hygiene ratings provide valuable information about food safety standards, cleanliness and regulatory compliance across food establishments.
+
+However, extracting meaningful information from large collections of semi-structured records can be challenging without an efficient database and analytical solution.
+
+This project addresses the need to organise, query and analyse food hygiene information to identify establishments with strong or poor hygiene scores, investigate geographical differences and support data-driven editorial decisions.
+
+## Project Objectives
+
+- Import and manage semi-structured JSON data using MongoDB.
+- Establish a connection between Python and a NoSQL database.
+- Perform database updates and data quality improvements.
+- Convert inconsistent data types into appropriate numerical formats.
+- Analyse food hygiene ratings and inspection scores.
+- Perform location-based searches using geographical coordinates.
+- Identify establishments with favourable hygiene ratings.
+- Compare hygiene performance counts across local authorities.
+- Transform MongoDB query results into structured Pandas DataFrames.
+- Generate meaningful insights to support business decisions.
+
+## Technologies and Tools
+
+- Python
+- MongoDB
+- PyMongo
+- Pandas
+- NoSQL
+- JSON
+- MongoDB Aggregation Pipeline
+- Regular Expressions (Regex)
+- PrettyPrint (pprint)
+- Jupyter Notebook
+- Command Line Interface
+- Git and GitHub
+
+## Dataset Overview
+
+The dataset contains historical food hygiene inspection records published by the UK Food Standards Agency.
+
+The records provide information about food establishments, business classifications, geographical locations, local authorities and food hygiene inspection results.
+
+### Data Source
+
+[UK Food Standards Agency — Food Hygiene Rating Open Data](https://ratings.food.gov.uk/open-data/en-GB)
+
+The historical dataset was sourced in September 2022.
+
+### Key Variables
+
+| Variable | Description |
+|---|---|
+| `BusinessName` | Name of the food establishment |
+| `BusinessType` | Classification of the establishment |
+| `BusinessTypeID` | Unique business classification identifier |
+| `PostCode` | Establishment postcode |
+| `LocalAuthorityName` | Local authority responsible for inspections |
+| `RatingValue` | Overall food hygiene rating |
+| `scores.Hygiene` | Food hygiene inspection score |
+| `scores.Structural` | Structural compliance score |
+| `scores.ConfidenceInManagement` | Confidence in food safety management |
+| `geocode.latitude` | Geographical latitude |
+| `geocode.longitude` | Geographical longitude |
+| `SchemeType` | Food hygiene inspection scheme |
+| `NewRatingPending` | Indicates whether a new rating is pending |
+
+### Understanding the Rating System
+
+Higher numerical `RatingValue` scores indicate more favourable overall food hygiene ratings.
+
+However, the individual inspection scores operate in the opposite direction, where lower scores indicate better performance.
+
+Non-numerical ratings, such as `Pass`, were converted to null values in the numerical rating field to ensure consistency during analysis. These values should not be interpreted as failed inspections.
+
+## Part 1: NoSQL Database Development
+
+### Database Integration
+
+MongoDB was used to store and manage the semi-structured food hygiene records.
+
+The source JSON dataset was imported into MongoDB using the `mongoimport` command-line utility.
+
+### Database Structure
+
+| Database Component | Name |
+|---|---|
+| Database | `uk_food` |
+| Collection | `establishments` |
+| Source file | `establishments.json` |
+| Database model | Document-oriented NoSQL |
+
+### Database Setup and Validation
+
+The database development process involved:
+
+- Importing JSON records into MongoDB.
+- Establishing a MongoDB connection using PyMongo.
+- Creating a MongoClient instance.
+- Inspecting available databases and collections.
+- Verifying the successful import of food establishment records.
+- Examining individual documents using `find_one()`.
+- Preparing the collection for subsequent analytical queries.
+
+This process demonstrates how Python can be integrated with a document-oriented database to manage and analyse semi-structured information.
+
+## Part 2: Database Management and Data Preparation
+
+### Database Updates
+
+The database was updated to reflect specific business requirements within the project's local analytical dataset.
+
+The data management operations included:
+
+- Inserting a new establishment record for Penang Flavours in Greenwich.
+- Identifying the appropriate business classification identifier.
+- Updating the newly added establishment with the correct BusinessTypeID.
+- Preserving its pending food hygiene rating status.
+- Identifying records belonging to the Dover Local Authority.
+- Removing Dover records from the project's local analytical collection to meet the specified geographical scope.
+- Validating document counts before and after deletion.
+
+These operations demonstrate practical experience with MongoDB CRUD operations: Create, Read, Update and Delete.
+
+### Data Cleaning and Transformation
+
+Initial data exploration identified inconsistencies in the storage formats of numerical variables.
+
+The following transformations were performed:
+
+| Variable | Original Format | Transformed Format |
+|---|---|---|
+| Latitude | String | Decimal |
+| Longitude | String | Decimal |
+| RatingValue | String | Integer or null |
+| Non-numerical ratings | String | Null in numerical rating field |
+
+MongoDB's `update_many()` functionality was used to apply data transformations across the collection.
+
+These improvements supported accurate numerical comparisons, geographical filtering, aggregation and statistical analysis.
+
+## Part 3: Exploratory Data Analysis
+
+MongoDB queries, aggregation pipelines and Pandas were used to investigate food hygiene performance across establishments and local authorities.
+
+### 1. Establishments with Poor Hygiene Scores
+
+Identified food establishments with a hygiene score equal to 20.
+
+The analysis demonstrates the use of nested document queries and numerical filtering to identify establishments that may require further investigation.
+
+**Reported result:** 41 establishments.
+
+### 2. Highly Rated Establishments in London
+
+Investigated establishments associated with London local authorities that recorded an overall food hygiene rating of four or higher.
+
+Regular expressions were used to identify relevant local authority names, while numerical comparison operators were used to filter food hygiene ratings.
+
+**Reported result:** 34 establishments matching the query conditions.
+
+### 3. Location-Based Food Hygiene Analysis
+
+Performed a geographical search around the location of Penang Flavours in Greenwich.
+
+The analysis involved:
+
+- Extracting the establishment's geographical coordinates.
+- Defining a search area within 0.01 degrees of its latitude and longitude.
+- Identifying establishments with an overall food hygiene rating of five.
+- Ranking the results by hygiene score in ascending order.
+- Retrieving the top five establishments within the defined search area.
+
+This demonstrates the use of geographical coordinate filtering, multi-condition queries, sorting and result limiting in MongoDB.
+
+### 4. Local Authority Hygiene Performance Analysis
+
+A MongoDB aggregation pipeline was developed to identify local authorities with the highest number of establishments recording a hygiene score of zero.
+
+The analytical workflow involved:
+
+1. Filtering establishments with a hygiene score of zero.
+2. Grouping establishments by local authority.
+3. Counting establishments within each group.
+4. Sorting the results in descending order.
+5. Identifying the ten local authorities with the highest recorded counts.
+6. Transforming the results into a Pandas DataFrame.
+
+## Key Findings and Insights
+
+| Analytical Metric | Reported Result |
+|---|---:|
+| Establishments with a hygiene score of 20 | 41 |
+| London-related establishments with ratings of four or higher | 34 |
+| Highly rated establishments selected for local comparison | 5 |
+| Local authorities selected for hygiene performance comparison | 10 |
+
+The reference aggregation results identified the following five local authorities with the highest counts of establishments recording a hygiene score of zero.
+
+| Local Authority | Establishment Count |
+|---|---:|
+| Thanet | 1,130 |
+| Greenwich | 882 |
+| Maidstone | 713 |
+| Newham | 711 |
+| Swale | 686 |
+
+These findings demonstrate geographical differences in the number of establishments with favourable hygiene scores.
+
+However, establishment counts should be considered alongside the total number of establishments in each local authority before comparing overall hygiene performance.
+
+The results represent historical inspection records and should not be interpreted as current food hygiene ratings.
+
+## MongoDB Techniques Applied
+
+The project demonstrates the practical application of the following NoSQL database operations.
+
+| MongoDB Operation | Application |
+|---|---|
+| `find()` | Retrieve documents matching analytical conditions |
+| `find_one()` | Inspect individual establishment records |
+| `insert_one()` | Add a new establishment |
+| `update_one()` | Update individual establishment information |
+| `update_many()` | Perform collection-wide data transformations |
+| `delete_many()` | Remove records outside the analytical scope |
+| `count_documents()` | Calculate document counts and validate changes |
+| `$regex` | Perform text-based pattern matching |
+| `$gte` | Filter numerical rating values |
+| `$lte` | Define numerical and geographical boundaries |
+| `sort()` | Rank analytical results |
+| `limit()` | Restrict the number of returned records |
+| `aggregate()` | Execute multi-stage aggregation pipelines |
+| `$match` | Filter documents within an aggregation pipeline |
+| `$group` | Group records by local authority |
+| `$sort` | Rank grouped analytical results |
+| `$sum` | Calculate establishment counts |
+
+## Data Engineering and Analytical Workflow
+
+1. Acquire publicly available JSON data.
+2. Import records
